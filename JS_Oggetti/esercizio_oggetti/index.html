@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!-- <script src="./esempi.js"></script> -->
+
+    <!--
+       Defer banalmente informa il browser che lo script appena caricato
+       NON deve essere ancora eseguito, ma solo dopo che il DOM è stato
+       parsato completamente (Pagina carica al 100%)
+     -->
+    <script src="main.js" defer></script>
+    <!-- <script src="./callback.js"></script> -->
+    <script src="./arrow_function.js"></script>
+    
+    <!-- 
+      Se la funzione che viene caricata cerca di accedere ad elementi del DOM
+      prima ancora che quest'ultimi vengano renderizzati sulla pagina, andrà
+      in errore
+      Abbiamo diverse soluzioni:
+      - Ok, allora spostiamo lo script in modo che venga caricato solamente
+      quando gli elementi che ci interessano all'esecuzione dello script
+      esistano già nel DOM
+      - Possiamo usare l'attributo defer in questo caso il parsing della pagina HTML continua in parallelo
+      e lo script viene eseguito solo dopo che il DOM è stato completamente caricato
+      inoltre mantiene l'ordine di esecuzione degli script
+      - Possiamo usare l'evento DOMContentLoaded per eseguire il nostro script
+      solamente quando il DOM è stato completamente caricato
+      - Possiamo usare l'attributo async che però non garantisce l'ordine di esecuzione degli script
+      e lo script viene eseguito non appena viene scaricato, anche se il DOM non è stato completamente caricato
+      quindi non va bene se lo script dipende da elementi del DOM
+    -->
+    <!-- <script src="./main.js" async></script> -->
+    <link rel="stylesheet" href="dip.css" />
+
+  </head>
+  <body>
+    <!-- il tag main serve a raggruppare il contenuto principale della pagina
+     in un'unica sezione, permettendo una migliore organizzazione e stile -->
+    <main class="main">
+      <div class="input">
+        <!-- questa form ha come attributo onsubmit l'handler onSubmitDipendente
+         che gestisce l'invio del modulo, cioè la funzione onSubmitDipendente
+         prende in input l'evento di submit -->
+        <form onsubmit="onSubmitDipendente(event)">
+
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text">
+          </div>
+
+          <div>
+            <label for="cognome">Cognome</label>
+            <input id="cognome" name="cognome" type="text">
+          </div>
+
+          <div>
+            <label for="datanascita">Data di Nascita</label>
+            <input id="datanascita" name="datanascita" type="date">
+          </div>
+
+          <div>
+            <label for="mansione">Mansione</label>
+            <select id="mansione" name="mansione">
+              <option value="Netturbino">
+                Netturbino
+              </option>
+              <option value="Amministratore">
+                Amministratore
+              </option>
+              <option value="HR">
+                HR
+              </option>
+            </select>
+          </div>
+
+          <!-- questo bottone invia il modulo tramite submit, submit  infatti invia i dati al server
+           in questo caso vengono gestiti -->
+          <button type="submit">Aggiungi</button>
+          <!-- <input type="submit" value="Aggiungi"> -->
+
+        </form>
+ 
+      <!-- 
+        Questa tabella verrà popolata dinamicamente tramite JS
+        Ogni volta che viene aggiunto un dipendente
+      -->
+      <!-- La tabella ha un thead che contiene l'intestazione della tabella
+       e un tbody che contiene i dati della tabella
+       Il tbody ha un id così possiamo recuperarlo facilmente tramite JS
+       e popolare la tabella con i dati dei dipendenti
+      -->
+      <!-- La tabella ha anche un tfoot che contiene il totale dei dipendenti
+       in questo caso non lo usiamo
+      -->
+      <div class="output">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Cognome</th>
+              <th>Data di Nascita</th>
+              <th>Mansione</th>
+              <th>Elimina</th>
+            </tr>
+          </thead>
+
+          <!-- 
+            Usiamo l'id così siamo sicuri di recuperare questo elemento
+            tramite JS senza grossi problemi
+          -->
+          <tbody id="table-output">
+            <!-- <tr>
+              <td>Mario</td>
+              <td>Rossi</td>
+              <td>Netturbino</td>
+            </tr>
+            <tr>
+              <td>Sara</td>
+              <td>Connor</td>
+              <td>HR</td>
+            </tr> -->
+            <!-- devo aggiungere il bottone di elimina  per ogni dipendente  -->
+
+          </tbody>
+
+        </table>
+        <!-- <button onclick="renderizzaTabella()">Popola dati</button> -->
+    </main>
+    <!-- 
+      Non è sbagliato allegarlo in fondo al body 
+      Facendo in questo modo nel momento in cui viene eseguito lo script
+      l'elemento del dom sarà già stato caricato
+    -->
+    <!-- <script src="./main.js"></script> -->
+     <!-- in questo caso però dovremmo assicurarci che il nostro script venga eseguito solo dopo che il DOM è stato completamente caricato 
+      -->
+  </body>
+</html>
